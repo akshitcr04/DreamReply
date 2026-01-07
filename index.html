@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Vaishnavi ❤️ - Dreams vs Reality</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Floating Hearts Animation */
+        .hearts-bg {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: float 15s infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Header Section */
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .header h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e, #ffb4b4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(255, 107, 107, 0.3);
+            margin-bottom: 10px;
+        }
+
+        .header .subtitle {
+            font-size: 1.2rem;
+            color: #a0a0a0;
+            font-weight: 300;
+        }
+
+        /* Dream vs Reality Card */
+        .dream-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+
+        .dream-card h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #ff6b6b;
+            margin-bottom: 20px;
+        }
+
+        .dream-card .dream-text {
+            font-size: 1.1rem;
+            color: #ccc;
+            line-height: 1.8;
+        }
+
+        .dream-card .dream-text span {
+            color: #ff6b6b;
+            font-weight: 600;
+        }
+
+        .crossed-out {
+            text-decoration: line-through;
+            color: #666 !important;
+            opacity: 0.6;
+        }
+
+        /* Timer Section */
+        .timer-section {
+            background: linear-gradient(145deg, rgba(255,107,107,0.2), rgba(255,107,107,0.1));
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            text-align: center;
+            border: 1px solid rgba(255,107,107,0.3);
+        }
+
+        .timer-section h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #ffb4b4;
+        }
+
+        .timer-subtitle {
+            color: #a0a0a0;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+        }
+
+        .timer-display {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .timer-box {
+            background: rgba(0,0,0,0.3);
+            border-radius: 15px;
+            padding: 20px 25px;
+            min-width: 90px;
+            border: 1px solid rgba(255,107,107,0.3);
+        }
+
+        .timer-box .number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #ff6b6b;
+            display: block;
+        }
+
+        .timer-box .label {
+            font-size: 0.8rem;
+            color: #a0a0a0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Arguments Section */
+        .arguments-section {
+            margin-bottom: 40px;
+        }
+
+        .arguments-section h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            text-align: center;
+            color: #ff8e8e;
+            margin-bottom: 30px;
+        }
+
+        .argument-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+            border-radius: 15px;
+            padding: 25px 30px;
+            margin-bottom: 20px;
+            border-left: 4px solid #ff6b6b;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .argument-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(255,107,107,0.2);
+        }
+
+        .argument-card h3 {
+            color: #ff8e8e;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .argument-card p {
+            color: #b0b0b0;
+            line-height: 1.7;
+        }
+
+        /* Our Story Section */
+        .story-section {
+            background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .story-section h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #ffb4b4;
+            margin-bottom: 30px;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .timeline-dot {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+            margin-right: 20px;
+        }
+
+        .timeline-content h4 {
+            color: #ff8e8e;
+            font-size: 1.1rem;
+        }
+
+        .timeline-content p {
+            color: #a0a0a0;
+            font-size: 0.95rem;
+        }
+
+        /* Promise Section */
+        .promise-section {
+            background: linear-gradient(145deg, rgba(255,107,107,0.15), rgba(255,107,107,0.05));
+            border-radius: 20px;
+            padding: 50px 40px;
+            text-align: center;
+            border: 2px solid rgba(255,107,107,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .promise-section::before {
+            content: '💍';
+            position: absolute;
+            font-size: 8rem;
+            opacity: 0.1;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .promise-section h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: #ff6b6b;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .promise-section p {
+            font-size: 1.2rem;
+            color: #d0d0d0;
+            line-height: 1.8;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #ff8e8e;
+            margin-top: 30px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .footer .heart-beat {
+            display: inline-block;
+            animation: heartbeat 1s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 2.8rem;
+            }
+
+            .timer-box {
+                min-width: 70px;
+                padding: 15px;
+            }
+
+            .timer-box .number {
+                font-size: 1.8rem;
+            }
+
+            .dream-card, .timer-section, .story-section, .promise-section {
+                padding: 25px 20px;
+            }
+
+            .argument-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="hearts-bg" id="hearts-bg"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Dear Vaishnavi ❤️</h1>
+            <p class="subtitle">A Response to Your Dream</p>
+        </header>
+
+        <!-- Dream vs Reality -->
+        <section class="dream-card">
+            <h2>About That Dream...</h2>
+            <p class="dream-text">
+                So you dreamt that I said <span class="crossed-out">"No"</span> to marrying you?<br><br>
+                Well, here's the thing about dreams, my love...<br>
+                <span>They show our fears, not our future.</span><br><br>
+                Let me tell you what REALITY looks like... 👇
+            </p>
+        </section>
+
+        <!-- Love Timer -->
+        <section class="timer-section">
+            <h2>We've Been in Love For</h2>
+            <p class="timer-subtitle">Since May 30, 2022 - Every second counts 💕</p>
+            <div class="timer-display">
+                <div class="timer-box">
+                    <span class="number" id="years">0</span>
+                    <span class="label">Years</span>
+                </div>
+                <div class="timer-box">
+                    <span class="number" id="months">0</span>
+                    <span class="label">Months</span>
+                </div>
+                <div class="timer-box">
+                    <span class="number" id="days">0</span>
+                    <span class="label">Days</span>
+                </div>
+                <div class="timer-box">
+                    <span class="number" id="hours">0</span>
+                    <span class="label">Hours</span>
+                </div>
+                <div class="timer-box">
+                    <span class="number" id="minutes">0</span>
+                    <span class="label">Minutes</span>
+                </div>
+                <div class="timer-box">
+                    <span class="number" id="seconds">0</span>
+                    <span class="label">Seconds</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Arguments Section -->
+        <section class="arguments-section">
+            <h2>Why I Will ALWAYS Say Yes 💍</h2>
+
+            <div class="argument-card">
+                <h3>💭 Argument #1: Dreams Lie, My Heart Doesn't</h3>
+                <p>Dreams are just random neurons firing while you sleep. But my love for you? That's conscious, deliberate, and chosen every single day for over 3 years. I choose you when I'm awake, aware, and completely in my senses.</p>
+            </div>
+
+            <div class="argument-card">
+                <h3>🏫 Argument #2: JIIT Brought Us Together for a Reason</h3>
+                <p>We met in JIIT Noida in 2018, and the universe put us in the same place at the same time. Do you really think after all those years of knowing each other, fate would just let me say no? That's not how our story goes.</p>
+            </div>
+
+            <div class="argument-card">
+                <h3>⏰ Argument #3: Look at That Timer Above</h3>
+                <p>Every second that ticks is a second I've loved you. Every minute is filled with thoughts of you. Every hour, every day, every month - I've chosen you. Why would I stop now when I've just gotten started?</p>
+            </div>
+
+            <div class="argument-card">
+                <h3>🌟 Argument #4: You're My Person</h3>
+                <p>In a world of 8 billion people, I found you. I don't want to find anyone else. I don't want to imagine a life without you. You're not just my girlfriend – you're my best friend, my confidant, my everything.</p>
+            </div>
+
+            <div class="argument-card">
+                <h3>💑 Argument #5: We've Built Too Much to Stop Now</h3>
+                <p>3+ years of memories, inside jokes, late-night calls, fights and make-ups, dreams shared, and futures planned together. This isn't just dating – this is building a life. And I want to keep building it with you.</p>
+            </div>
+
+            <div class="argument-card">
+                <h3>😴 Argument #6: My Dream Says Differently</h3>
+                <p>You know what I dream about? Growing old with you. Waking up next to you. Having our own little world together. My dreams? They're all about saying YES to you, a thousand times over.</p>
+            </div>
+        </section>
+
+        <!-- Our Story -->
+        <section class="story-section">
+            <h2>Our Journey 💫</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot">🏫</div>
+                    <div class="timeline-content">
+                        <h4>2018 - JIIT Noida</h4>
+                        <p>Where it all began. Two strangers in the same college...</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot">💕</div>
+                    <div class="timeline-content">
+                        <h4>May 30, 2022</h4>
+                        <p>The day we made it official. Best decision of my life!</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot">💪</div>
+                    <div class="timeline-content">
+                        <h4>2022 - Present</h4>
+                        <p>3+ years of love, growth, and countless memories together</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot">💍</div>
+                    <div class="timeline-content">
+                        <h4>The Future</h4>
+                        <p>Forever with you... (Yes, that's a promise!)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Promise Section -->
+        <section class="promise-section">
+            <h2>My Promise to You</h2>
+            <p>
+                Vaishnavi, I don't know what dream-Akshit was thinking, 
+                but real-Akshit is very clear about one thing:<br><br>
+                <strong>I will marry you.</strong><br><br>
+                Not because I have to, but because I can't imagine 
+                my forever without you in it. You're my today, 
+                my tomorrow, and every day after that.
+            </p>
+            <div class="signature">
+                Forever Yours,<br>Akshit ❤️
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Made with <span class="heart-beat">❤️</span> to prove a dream wrong</p>
+            <p style="margin-top: 10px;">Akshit & Vaishnavi | Since 2022</p>
+        </footer>
+    </div>
+
+    <script>
+        // Create floating hearts
+        function createHearts() {
+            const container = document.getElementById('hearts-bg');
+            const hearts = ['❤️', '💕', '💖', '💗', '💓', '💘', '💝'];
+            
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                heart.style.animationDelay = Math.random() * 15 + 's';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                container.appendChild(heart);
+            }
+        }
+
+        // Love Timer
+        function updateTimer() {
+            const startDate = new Date('2022-05-30T00:00:00');
+            const now = new Date();
+            
+            let years = now.getFullYear() - startDate.getFullYear();
+            let months = now.getMonth() - startDate.getMonth();
+            let days = now.getDate() - startDate.getDate();
+            let hours = now.getHours() - startDate.getHours();
+            let minutes = now.getMinutes() - startDate.getMinutes();
+            let seconds = now.getSeconds() - startDate.getSeconds();
+
+            // Adjust for negative values
+            if (seconds < 0) {
+                seconds += 60;
+                minutes--;
+            }
+            if (minutes < 0) {
+                minutes += 60;
+                hours--;
+            }
+            if (hours < 0) {
+                hours += 24;
+                days--;
+            }
+            if (days < 0) {
+                months--;
+                // Get days in previous month
+                const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+                days += prevMonth.getDate();
+            }
+            if (months < 0) {
+                months += 12;
+                years--;
+            }
+
+            document.getElementById('years').textContent = years;
+            document.getElementById('months').textContent = months;
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = hours;
+            document.getElementById('minutes').textContent = minutes;
+            document.getElementById('seconds').textContent = seconds;
+        }
+
+        // Initialize
+        createHearts();
+        updateTimer();
+        setInterval(updateTimer, 1000);
+
+        // Add some sparkle effect on scroll
+        document.addEventListener('scroll', () => {
+            const cards = document.querySelectorAll('.argument-card');
+            cards.forEach(card => {
+                const rect = card.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 100) {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateX(0)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
